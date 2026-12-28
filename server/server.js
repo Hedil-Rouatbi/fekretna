@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
+import mongoose from 'mongoose';
 import connectDB from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
 import secteurRoutes from './routes/secteurRoutes.js';
@@ -27,7 +28,12 @@ app.use('/api/commentaires', commentaireRoutes);
 
 // render appelle cette route pour savoir si le serveur marche
 app.get('/api/health', (req, res) => {
-  res.status(200).json({ status: 'OK' });
+  res.status(200).json({
+    status: 'OK',
+    // 1 veut dire que mongoose est connecte
+    database: mongoose.connection.readyState === 1 ? 'connected' : 'connecting',
+    uptimeSeconds: Math.floor(process.uptime())
+  });
 });
 
 // on se connecte a la base avant de lancer le serveur
