@@ -60,5 +60,5 @@ Le compte admin utilise `ADMIN_EMAIL` et `ADMIN_PASSWORD` du fichier `.env`.
 
 ## Liens
 
-- Site : à compléter
-- API : à compléter
+- Site : https://fekretna-two.vercel.app
+- API : https://fekretna-api.onrender.com/api/health
